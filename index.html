@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game</title>
+    <meta name="description" content="เกมงู Snake Game สุดคลาสสิก เล่นได้เลยบนเบราว์เซอร์">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <header class="game-header">
+            <h1 class="game-title">
+                <span class="title-icon">🐍</span>
+                <span class="title-text">SNAKE</span>
+            </h1>
+            <div class="score-panel">
+                <div class="score-box">
+                    <span class="score-label">SCORE</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-divider"></div>
+                <div class="score-box">
+                    <span class="score-label">BEST</span>
+                    <span class="score-value best" id="highScore">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+            <!-- Overlays -->
+            <div class="overlay" id="startOverlay">
+                <div class="overlay-content">
+                    <div class="overlay-icon">🐍</div>
+                    <h2>SNAKE GAME</h2>
+                    <p>บังคับงูให้กินอาหารให้ได้มากที่สุด!</p>
+                    <div class="controls-hint">
+                        <div class="key-row">
+                            <kbd>▲</kbd>
+                        </div>
+                        <div class="key-row">
+                            <kbd>◄</kbd>
+                            <kbd>▼</kbd>
+                            <kbd>►</kbd>
+                        </div>
+                    </div>
+                    <button class="btn-start" id="btnStart">
+                        <span>เริ่มเกม</span>
+                        <small>กด Space หรือ Enter</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="gameOverOverlay">
+                <div class="overlay-content game-over-content">
+                    <div class="overlay-icon">💀</div>
+                    <h2>GAME OVER</h2>
+                    <div class="final-score-display">
+                        <span class="final-label">คะแนนของคุณ</span>
+                        <span class="final-score" id="finalScore">0</span>
+                    </div>
+                    <div class="final-score-display new-best hidden" id="newBestBadge">
+                        <span class="new-best-text">🏆 สถิติใหม่!</span>
+                    </div>
+                    <button class="btn-start" id="btnRestart">
+                        <span>เล่นอีกครั้ง</span>
+                        <small>กด Space หรือ Enter</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <span>ใช้ <kbd>Arrow Keys</kbd> หรือ <kbd>WASD</kbd> เพื่อบังคับงู</span>
+        </footer>
+    </div>
+
+    <!-- Particle container -->
+    <div id="particles"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
